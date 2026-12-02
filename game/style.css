@@ -1,0 +1,299 @@
+/* Word Market — a vintage exchange ledger: warm paper, deep green-black ink,
+   market green for gains, oxblood for losses, gold for prices. The one
+   memorable element is the ticker tape across the top; everything else is
+   quiet, ruled, and legible at a glance. */
+
+:root {
+  --paper: #f6f1e3;
+  --paper-deep: #ece5cf;
+  --ink: #22302a;
+  --ink-soft: #5a6a60;
+  --green: #1e7a4c;
+  --green-deep: #145c39;
+  --red: #b3402f;
+  --gold: #b98a1f;
+  --teal: #146b6b;
+  --card: #fffdf6;
+  --rule: #22302a;
+  --focus: #146b6b;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+button { font: inherit; cursor: pointer; }
+button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+#app { max-width: 1280px; margin: 0 auto; padding: 0 20px 24px; }
+
+/* Ticker tape: the trading floor's voice, scrolling letter prices. */
+#ticker {
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  margin: 0 -20px;
+  padding: 7px 0;
+  border-bottom: 3px solid var(--gold);
+}
+#ticker-track {
+  display: inline-block;
+  white-space: nowrap;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  letter-spacing: .04em;
+  animation: ticker-scroll 36s linear infinite;
+}
+#ticker-track span { margin-right: 2.5em; }
+#ticker-track .up { color: #7ddba4; }
+#ticker-track .down { color: #f0927f; }
+@keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Masthead: serif wordmark, ruled like a ledger page. */
+#masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0 14px;
+  border-bottom: 2px solid var(--rule);
+}
+#masthead h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 44px;
+  line-height: 1;
+  margin: 0;
+  letter-spacing: .01em;
+}
+#masthead .tagline { margin: 6px 0 0; color: var(--ink-soft); font-size: 15px; }
+#scoreboard { display: flex; gap: 26px; margin: 0; }
+#scoreboard div { text-align: right; }
+#scoreboard dt {
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+#scoreboard dd {
+  margin: 2px 0 0;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 24px;
+  font-weight: 700;
+}
+#stat-worth { color: var(--green); }
+
+/* Board: market left, trading desk centre, ledger right. */
+#board {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 0.85fr;
+  gap: 20px;
+  padding-top: 18px;
+}
+#board h2 {
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ink-soft);
+}
+#board h2 span { letter-spacing: 0; text-transform: none; color: var(--ink-soft); font-weight: 400; }
+
+/* Market tiles: stock certificates. */
+#market { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.tile {
+  background: var(--card);
+  border: 2px solid var(--rule);
+  border-radius: 6px;
+  padding: 10px 6px 8px;
+  text-align: center;
+  box-shadow: 2px 2px 0 var(--rule);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.tile:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--rule); }
+.tile:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--rule); }
+.tile:disabled { opacity: .45; cursor: not-allowed; }
+.tile .letter { display: block; font-size: 34px; font-weight: 800; line-height: 1; }
+.tile .value { display: block; font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+.tile .price { display: block; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 17px; font-weight: 700; margin-top: 4px; }
+.tile .trend { font-size: 12px; font-weight: 700; }
+.tile .trend.up { color: var(--green); }
+.tile .trend.down { color: var(--red); }
+.tile .trend.flat { color: var(--ink-soft); }
+
+/* Rack and word tray. */
+#rack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 56px;
+  padding: 10px;
+  background: var(--paper-deep);
+  border: 2px dashed var(--ink-soft);
+  border-radius: 6px;
+}
+#rack .empty { color: var(--ink-soft); font-size: 14px; align-self: center; }
+.rack-tile {
+  width: 46px;
+  height: 52px;
+  border: 2px solid var(--rule);
+  border-radius: 6px;
+  background: var(--card);
+  font-size: 26px;
+  font-weight: 800;
+  box-shadow: 2px 2px 0 var(--rule);
+}
+.rack-tile.in-word { background: var(--green); color: #fff; border-color: var(--green-deep); }
+.rack-tile:hover { transform: translateY(-2px); }
+#word-tray {
+  min-height: 64px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  letter-spacing: .18em;
+  display: flex;
+  align-items: center;
+}
+#word-tray:empty::before { content: "Your word appears here…"; color: #8fa398; font-size: 18px; letter-spacing: .02em; }
+#quote { min-height: 24px; margin: 8px 0 0; font-size: 15px; }
+#quote.good { color: var(--green); font-weight: 700; }
+#quote.bad { color: var(--red); font-weight: 700; }
+#trade-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+#trade-buttons button {
+  padding: 10px 16px;
+  border: 2px solid var(--rule);
+  border-radius: 6px;
+  background: var(--card);
+  font-weight: 700;
+  box-shadow: 2px 2px 0 var(--rule);
+}
+#trade-buttons button:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--rule); }
+#trade-buttons button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+#sell-btn { background: var(--green) !important; color: #fff; border-color: var(--green-deep) !important; }
+#end-day-btn { background: var(--gold) !important; }
+#message { min-height: 22px; margin: 12px 0 0; font-size: 15px; }
+#message.good { color: var(--green); }
+#message.bad { color: var(--red); }
+#chain-note { margin: 4px 0 0; font-size: 14px; color: var(--teal); font-weight: 700; min-height: 20px; }
+
+/* Side panel: headline card and ledger. */
+#event-card {
+  background: var(--card);
+  border: 2px solid var(--rule);
+  border-radius: 6px;
+  padding: 12px 14px;
+  box-shadow: 2px 2px 0 var(--rule);
+}
+#event-card h2 { border-bottom-color: var(--gold); }
+#event-name { font-family: Georgia, "Times New Roman", serif; font-size: 22px; margin: 0; }
+#event-note { margin: 4px 0 0; color: var(--ink-soft); font-size: 14px; }
+#ledger-card { margin-top: 16px; }
+#ledger { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow: auto; }
+#ledger li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 2px;
+  border-bottom: 1px solid #d8d0b8;
+  font-size: 14px;
+}
+#ledger li .word { font-weight: 800; letter-spacing: .08em; }
+#ledger li .pay { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 700; color: var(--green); }
+#ledger li .day { color: var(--ink-soft); font-size: 12px; }
+#ledger .empty { color: var(--ink-soft); }
+
+/* Footer controls. */
+#controls-hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ink-soft);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+#controls-hint button {
+  padding: 8px 14px;
+  border: 2px solid var(--rule);
+  border-radius: 6px;
+  background: var(--card);
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--rule);
+}
+
+/* Overlays: title screen and market close. */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(34, 48, 42, .72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10;
+}
+#overlay[hidden] { display: none; }
+.sheet {
+  background: var(--paper);
+  border: 3px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 6px 6px 0 var(--rule);
+  max-width: 620px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  padding: 20px 26px;
+}
+.sheet h2 { font-family: Georgia, "Times New Roman", serif; font-size: 28px; margin: 0 0 4px; }
+.sheet .subtitle { color: var(--ink-soft); margin: 0 0 10px; }
+.sheet h3 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; margin: 12px 0 4px; }
+.sheet ol, .sheet ul { margin: 0; padding-left: 22px; }
+.sheet li { margin: 3px 0; }
+.sheet .twist {
+  background: var(--paper-deep);
+  border-left: 4px solid var(--gold);
+  padding: 8px 12px;
+  margin: 10px 0;
+}
+.sheet .big-btn {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  background: var(--green);
+  color: #fff;
+  border: 2px solid var(--green-deep);
+  border-radius: 6px;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: 3px 3px 0 var(--rule);
+}
+.sheet .final-worth { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 40px; font-weight: 800; color: var(--green); margin: 8px 0; }
+.sheet .final-line { margin: 4px 0; }
+.sheet .final-line b { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+/* Screen-reader status line: read aloud, never shown. */
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 900px) {
+  #board { grid-template-columns: 1fr; }
+  #masthead h1 { font-size: 34px; }
+  #market { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ticker-track { animation: none; }
+  * { transition: none !important; }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Market — a letter-trading word game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <div id="ticker" aria-hidden="true"><div id="ticker-track"></div></div>
+  <header id="masthead">
+    <div class="masthead-title">
+      <h1>Word Market</h1>
+      <p class="tagline">Buy letters. Sell words. Beat the market.</p>
+    </div>
+    <dl id="scoreboard">
+      <div><dt>Day</dt><dd id="stat-day">1 / 10</dd></div>
+      <div><dt>Cash</dt><dd id="stat-cash">$100</dd></div>
+      <div><dt>Net worth</dt><dd id="stat-worth">$100</dd></div>
+      <div><dt>Best</dt><dd id="stat-best">$0</dd></div>
+    </dl>
+  </header>
+  <main id="board">
+    <section id="market-panel" aria-label="Letter market">
+      <h2>The market <span id="market-note">click a letter to buy it</span></h2>
+      <div id="market"></div>
+    </section>
+    <section id="trade-panel" aria-label="Your rack and word">
+      <h2>Your rack <span id="rack-note">click letters to build a word</span></h2>
+      <div id="rack"></div>
+      <div id="word-tray" aria-live="polite"></div>
+      <p id="quote"></p>
+      <div id="trade-buttons">
+        <button id="sell-btn" type="button">Sell word</button>
+        <button id="clear-btn" type="button">Clear</button>
+        <button id="hint-btn" type="button">Hint</button>
+        <button id="end-day-btn" type="button">End day</button>
+      </div>
+      <p id="message" role="status"></p>
+      <p id="chain-note"></p>
+    </section>
+    <aside id="side-panel" aria-label="Headlines and ledger">
+      <section id="event-card">
+        <h2>Today's headline</h2>
+        <p id="event-name">Quiet Day</p>
+        <p id="event-note">No event — plain trading.</p>
+      </section>
+      <section id="ledger-card">
+        <h2>Ledger</h2>
+        <ol id="ledger"></ol>
+      </section>
+    </aside>
+  </main>
+  <footer id="controls-hint">
+    <span><b>Click</b> market letters to buy · <b>click</b> rack letters to spell · <b>Enter</b> sells · <b>Backspace</b> drops a letter · <b>N</b> ends the day · <b>H</b> how to play</span>
+    <button id="help-btn" type="button">How to play</button>
+  </footer>
+  <div id="overlay" hidden></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
